@@ -66,6 +66,26 @@ export default function Home() {
 
   const testimonials = testimonialsResponse?.testimonials || [];
 
+  // Video ref for mobile autoplay
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Force video to play on mobile devices
+  useEffect(() => {
+    const playVideo = async () => {
+      if (videoRef.current) {
+        try {
+          // Attempt to play the video
+          await videoRef.current.play();
+        } catch (error) {
+          // Autoplay was prevented, video will show poster image
+          console.log("Autoplay prevented:", error);
+        }
+      }
+    };
+
+    playVideo();
+  }, []);
+
   const scrollToContent = () => {
     window.scrollTo({
       top: window.innerHeight,
@@ -94,12 +114,16 @@ export default function Home() {
         {/* Background Video */}
         <div className="absolute inset-0 z-0">
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
             className="w-full h-full object-cover"
             poster={heroImage}
+            // @ts-ignore - webkit-playsinline is needed for older iOS devices
+            webkit-playsinline="true"
           >
             <source src={heroVideo} type="video/mp4" />
             {/* Fallback to image if video doesn't load */}
