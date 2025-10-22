@@ -1,0 +1,218 @@
+create a detailed prompt for building a React.js based website for YP Studios, an Indian wedding photography studio. The website should be aesthetically pleasing with nice animations, SEO-friendly, and have multiple pages. We'll use modern React libraries and tools.
+
+Key Features:
+
+Multi-page: Home, Portfolio, About, Contact.
+
+Home Page: Hero section with auto-play video and text overlay.
+
+Light and Dark mode.
+
+Portfolio Page: Three styles for displaying photos.
+a. Tarun & Simran (with names over the image, click to open full portfolio)
+b. All images combined (grid layout)
+c. Separate sections for groom and bride (selectable)
+
+About Page.
+
+Contact Page: Email, map, phone (redirect to call or WhatsApp).
+
+Chatbot with predefined messages.
+
+Technology Stack:
+
+React.js (with React Router for routing)
+
+Styling: Tailwind CSS (for utility-first styling and easy dark mode) and maybe Framer Motion for animations.
+
+State Management: React Context API or Redux (if needed, for theme and global state).
+
+Form Handling: Formik or React Hook Form (for contact form).
+
+Map: React Leaflet or Google Maps React.
+
+Chatbot: We can use a simple React component with a pre-defined set of messages, or integrate a third-party service if needed.
+
+SEO: React Helmet for managing document head.
+
+Icons: React Icons or similar.
+
+Image Handling: We can use a lightbox library for portfolio images (like react-image-lightbox).
+
+Video: React Player or simple HTML5 video for hero section.
+
+Let's break down the pages and components:
+
+Home Page:
+
+Navbar (with theme toggle)
+
+Hero Section: Full-screen video (auto-play, muted, loop) with overlay text.
+
+Some introductory sections with animated components (using Framer Motion or AOS).
+
+Footer
+
+Portfolio Page:
+
+Three style selectors (buttons or tabs) to switch between the styles.
+
+Style 1: Tarun & Simran - Display images with names overlay, click to open a lightbox or a separate page with the complete portfolio.
+
+Style 2: All images combined in a grid (masonry layout might be nice).
+
+Style 3: Two separate sections (Groom and Bride) that are selectable (tabs or separate pages).
+
+About Page:
+
+Studio story, photographer introductions, etc.
+
+Animated team photos and descriptions.
+
+Contact Page:
+
+Contact form (name, email, message) with validation.
+
+Map showing studio location.
+
+Contact details (phone, email) with click to call and email.
+
+Social media links.
+
+Chatbot:
+
+A fixed button that expands into a chat window with predefined questions and answers.
+
+Additional Considerations:
+
+The website should be responsive.
+
+Use lazy loading for images and components for performance.
+
+Implement smooth transitions between pages and within page sections.
+
+Let's write the prompt for the developer:
+
+Project: YP Studios - Indian Wedding Photography Studio Website
+
+Objective: Build a modern, aesthetically pleasing, and animated React.js website for a wedding photography studio.
+
+Key Pages:
+
+Home
+
+Portfolio (with three display styles)
+
+About
+
+Contact
+
+Technical Requirements:
+
+Use React.js with functional components and hooks.
+
+Implement React Router for routing.
+
+Use Tailwind CSS for styling, with support for light and dark mode.
+
+Use Framer Motion for animations.
+
+Use React Helmet for SEO.
+
+Use a lightbox library for image gallery (e.g., react-image-lightbox).
+
+For the contact form, use Formik or React Hook Form with validation.
+
+For the map, use React Leaflet or Google Maps React.
+
+Implement a simple chatbot with predefined messages (can be a custom component).
+
+Detailed Specifications:
+
+1. Home Page:
+
+Navbar: Logo, navigation links (Home, Portfolio, About, Contact), theme toggle (light/dark).
+
+Hero Section: Full-screen video (auto-play, muted, loop) with text overlay. The text should be centered and aesthetically pleasing.
+
+Below hero, have sections introducing the studio, featured work (with some animated image galleries), and testimonials.
+
+Footer: Copyright, social links, quick links.
+
+2. Portfolio Page:
+
+Three style options (as tabs or buttons):
+a. Couple Focused: Display images with the couple's name (e.g., "Tarun & Simran") over the image. On click, open a lightbox or navigate to a dedicated page for that couple's full portfolio.
+b. Grid Layout: Display all images in a masonry grid. Clicking an image opens it in a lightbox.
+c. Separate Sections: Have two tabs (Bride and Groom) to show respective photos.
+
+The portfolio data should be structured in a way that we can filter by couple and by section (bride/groom).
+
+3. About Page:
+
+Story of the studio.
+
+Team members with photos and bios.
+
+Animated elements (e.g., fade-in when scrolling).
+
+4. Contact Page:
+
+Contact form with fields: Name, Email, Message (with validation).
+
+Map showing the studio location (interactive).
+
+Contact details: Phone number (click to call), email (click to open email client), and WhatsApp link.
+
+Operating hours and address.
+
+5. Chatbot:
+
+A fixed floating button at the bottom right.
+
+When clicked, it expands to show a chat interface with predefined questions (like FAQs) and answers.
+
+The user can click on a question to see the answer.
+
+Design and Animation:
+
+The design should be minimal and elegant, with a focus on the photography.
+
+Use smooth transitions and animations for page loads, section scrolls, and component interactions.
+
+The color scheme should work well in both light and dark mode.
+
+SEO:
+
+Each page should have appropriate meta tags (title, description) set using React Helmet.
+
+Use semantic HTML.
+
+Performance:
+
+Implement lazy loading for images and code splitting for routes.
+
+Data Management:
+
+For now, we can use static data (JSON files) for portfolio images and team information.
+
+Development Steps:
+
+Set up React app with Create React App or Vite.
+
+Install and configure Tailwind CSS with dark mode.
+
+Set up React Router.
+
+Create components for Navbar, Footer, and each page.
+
+Implement theme context for light/dark mode.
+
+Build each page with the specified sections and animations.
+
+Integrate the chatbot.
+
+Test and optimize.
+
+Note: The developer should use the best practices and ensure the website is fully responsive.
+
