@@ -9,6 +9,7 @@ import { Helmet } from "react-helmet-async";
 import type { Testimonial, PortfolioImage } from "@shared/schema";
 
 import heroImage from "@assets/stock_images/cinematic_wedding_vi_f4fda516.jpg";
+import heroVideo from "@assets/videos/hero-video.mp4";
 
 const features = [
   {
@@ -19,7 +20,8 @@ const features = [
   {
     icon: Heart,
     title: "Emotional Storytelling",
-    description: "We capture not just moments, but the emotions and connections that make them special",
+    description:
+      "We capture not just moments, but the emotions and connections that make them special",
   },
   {
     icon: Award,
@@ -45,17 +47,22 @@ function AnimatedSection({ children, delay = 0 }: { children: React.ReactNode; d
 }
 
 export default function Home() {
-  const { data: portfolioResponse, isLoading: portfolioLoading } = useQuery<{ success: boolean; images: PortfolioImage[] }>({
+  const { data: portfolioResponse, isLoading: portfolioLoading } = useQuery<{
+    success: boolean;
+    images: PortfolioImage[];
+  }>({
     queryKey: ["/api/portfolio"],
   });
 
-  const { data: testimonialsResponse, isLoading: testimonialsLoading } = useQuery<{ success: boolean; testimonials: Testimonial[] }>({
+  const { data: testimonialsResponse, isLoading: testimonialsLoading } = useQuery<{
+    success: boolean;
+    testimonials: Testimonial[];
+  }>({
     queryKey: ["/api/testimonials"],
   });
 
-  const featuredWorks = portfolioResponse?.images
-    .filter(img => img.isCover === "true")
-    .slice(0, 6) || [];
+  const featuredWorks =
+    portfolioResponse?.images.filter((img) => img.isCover === "true").slice(0, 6) || [];
 
   const testimonials = testimonialsResponse?.testimonials || [];
 
@@ -84,14 +91,20 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* Background Image/Video Placeholder */}
+        {/* Background Video */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={heroImage}
-            alt="Wedding celebration"
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
             className="w-full h-full object-cover"
-            loading="eager"
-          />
+            poster={heroImage}
+          >
+            <source src={heroVideo} type="video/mp4" />
+            {/* Fallback to image if video doesn't load */}
+            <img src={heroImage} alt="Wedding celebration" className="w-full h-full object-cover" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
         </div>
 
@@ -141,10 +154,7 @@ export default function Home() {
           data-testid="button-scroll-down"
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/80 hover:text-white transition-colors"
         >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-          >
+          <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
             <ArrowDown className="h-8 w-8" />
           </motion.div>
         </motion.button>
@@ -159,7 +169,9 @@ export default function Home() {
                 Your Story, Our Passion
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                At YP Studios, we believe every wedding is a unique celebration of love. Our mission is to capture the essence of your special day with artistic vision and heartfelt authenticity, creating memories that will be cherished for generations.
+                At YP Studios, we believe every wedding is a unique celebration of love. Our mission
+                is to capture the essence of your special day with artistic vision and heartfelt
+                authenticity, creating memories that will be cherished for generations.
               </p>
             </div>
           </AnimatedSection>
@@ -167,7 +179,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-16">
             {features.map((feature, index) => (
               <AnimatedSection key={feature.title} delay={index * 0.2}>
-                <Card className="p-8 text-center hover-elevate transition-all h-full" data-testid={`card-feature-${index}`}>
+                <Card
+                  className="p-8 text-center hover-elevate transition-all h-full"
+                  data-testid={`card-feature-${index}`}
+                >
                   <div className="flex justify-center mb-4">
                     <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
                       <feature.icon className="h-8 w-8 text-primary" />
@@ -259,16 +274,31 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {testimonials.map((testimonial, index) => (
                 <AnimatedSection key={testimonial.id} delay={index * 0.2}>
-                  <Card className="p-8 h-full hover-elevate transition-all" data-testid={`card-testimonial-${testimonial.id}`}>
+                  <Card
+                    className="p-8 h-full hover-elevate transition-all"
+                    data-testid={`card-testimonial-${testimonial.id}`}
+                  >
                     <div className="flex gap-1 mb-4">
                       {[...Array(parseInt(testimonial.rating))].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 fill-primary text-primary" data-testid={`star-${testimonial.id}-${i}`} />
+                        <Star
+                          key={i}
+                          className="h-5 w-5 fill-primary text-primary"
+                          data-testid={`star-${testimonial.id}-${i}`}
+                        />
                       ))}
                     </div>
-                    <p className="text-foreground italic leading-relaxed mb-6" data-testid={`quote-${testimonial.id}`}>
+                    <p
+                      className="text-foreground italic leading-relaxed mb-6"
+                      data-testid={`quote-${testimonial.id}`}
+                    >
                       "{testimonial.quote}"
                     </p>
-                    <p className="font-semibold text-foreground" data-testid={`client-${testimonial.id}`}>{testimonial.clientName}</p>
+                    <p
+                      className="font-semibold text-foreground"
+                      data-testid={`client-${testimonial.id}`}
+                    >
+                      {testimonial.clientName}
+                    </p>
                   </Card>
                 </AnimatedSection>
               ))}
@@ -285,7 +315,8 @@ export default function Home() {
               Ready to Tell Your Story?
             </h2>
             <p className="text-lg md:text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Let's create beautiful memories together. Get in touch to discuss your wedding photography needs.
+              Let's create beautiful memories together. Get in touch to discuss your wedding
+              photography needs.
             </p>
             <Link href="/contact">
               <Button
